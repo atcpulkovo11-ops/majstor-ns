@@ -424,12 +424,23 @@ async function callWorkersAi(aiBinding, systemPrompt, userPrompt) {
     temperature: 0.3,
   });
 
-  const rawText = typeof result === "string" ? result : result?.response || "{}";
-  return safeParseJson(rawText);
+  if (result && typeof result === "object") {
+    if (result.response && typeof result.response === "object") {
+      return result.response;
+    }
+    if (typeof result.response === "string") {
+      return safeParseJson(result.response);
+    }
+    if (Array.isArray(result.questions) || typeof result.improvedDescription === "string") {
+      return result;
+    }
+  }
+  return safeParseJson(result);
 }
 
-function safeParseJson(rawText) {
-  const trimmed = String(rawText || "").trim();
+function safeParseJson(raw) {
+  if (raw && typeof raw === "object") return raw;
+  const trimmed = String(raw || "").trim();
   try {
     return JSON.parse(trimmed);
   } catch (_) {
