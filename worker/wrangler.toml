@@ -1,0 +1,19 @@
+name = "fixns-api"
+main = "src/index.js"
+compatibility_date = "2026-01-15"
+
+# Разрешённые домены для CORS (через запятую).
+# Если позже подключите свой домен (например https://fixns.rs), добавьте его сюда.
+[vars]
+ALLOWED_ORIGINS = "https://atcpulkovo11-ops.github.io,http://localhost:8000,http://127.0.0.1:8000,http://127.0.0.1:5500"
+
+# Бесплатный Cloudflare Workers AI для ИИ-помощника в форме (не требует отдельного API-ключа).
+# Если дополнительно добавить секрет GEMINI_API_KEY, воркер автоматически переключится на Gemini Flash.
+[ai]
+binding = "AI"
+
+# Секреты (НЕ вписывайте их сюда! Добавляются через Cloudflare Dashboard -> Settings -> Variables and Secrets
+# или через CLI: npx wrangler secret put <NAME>):
+# - TELEGRAM_BOT_TOKEN
+# - TELEGRAM_CHAT_ID
+# - GEMINI_API_KEY (опционально, для Google Gemini Flash вместо Workers AI)
